@@ -1,0 +1,70 @@
+import java.util.*;
+
+class Process {
+    int id;
+    int burstTime;
+    int waitingTime;
+    int turnaroundTime;
+    
+    Process(int id, int burstTime) {
+        this.id = id;
+        this.burstTime = burstTime;
+    }
+}
+
+public class CPUScheduling {
+    
+    public static void calculateFCFS(List<Process> processes) {
+        int time = 0;
+        for (Process p : processes) {
+            p.waitingTime = time;
+            p.turnaroundTime = time + p.burstTime;
+            time += p.burstTime;
+        }
+    }
+    
+    public static void calculateSJF(List<Process> processes) {
+        processes.sort((a, b) -> a.burstTime - b.burstTime);
+        int time = 0;
+        for (Process p : processes) {
+            p.waitingTime = time;
+            p.turnaroundTime = time + p.burstTime;
+            time += p.burstTime;
+        }
+    }
+    
+    public static void printResults(List<Process> processes, String algorithm) {
+        System.out.println("\n----------------- " + algorithm + " -----------------");
+        System.out.println("Process ID | Waiting Time | Turnaround Time");
+        
+        double totalWait = 0;
+        for (Process p : processes) {
+            System.out.println("     " + p.id + "      |      " + p.waitingTime + 
+                             "       |        " + p.turnaroundTime);
+            totalWait += p.waitingTime;
+        }
+        System.out.println("\nAverage Waiting Time: " + (totalWait / processes.size()));
+    }
+    
+    public static void main(String[] args) {
+        List<Process> fcfs = new ArrayList<>();
+        fcfs.add(new Process(1, 2));
+        fcfs.add(new Process(2, 1));
+        fcfs.add(new Process(3, 8));
+        fcfs.add(new Process(4, 4));
+        fcfs.add(new Process(5, 5));
+        
+        List<Process> sjf = new ArrayList<>();
+        sjf.add(new Process(1, 2));
+        sjf.add(new Process(2, 1));
+        sjf.add(new Process(3, 8));
+        sjf.add(new Process(4, 4));
+        sjf.add(new Process(5, 5));
+        
+        calculateFCFS(fcfs);
+        printResults(fcfs, "FCFS");
+        
+        calculateSJF(sjf);
+        printResults(sjf, "SJF");
+    }
+}
